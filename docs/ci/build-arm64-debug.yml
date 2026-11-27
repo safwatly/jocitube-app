@@ -1,0 +1,44 @@
+# Copy this file to .github/workflows/build-arm64-debug.yml once a
+# GitHub token with the `workflow` scope can push workflow files.
+# Until then, GitHub Actions will not run this job.
+name: Build arm64 debug APK
+
+on:
+  pull_request:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: "17"
+          distribution: "temurin"
+          cache: gradle
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - uses: gradle/actions/setup-gradle@v3
+
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
+
+      - name: Assemble arm64 debug APK
+        # -PnoSplits plus ABI_FILTERS=arm64-v8a (gradle.properties)
+        # produces a single arm64 APK instead of every ABI + universal.
+        run: ./gradlew :app:assembleDebug -PnoSplits
+
+      - name: Upload arm64 debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: jocitube-arm64-debug
+          path: app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+          retention-days: 14

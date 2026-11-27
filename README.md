@@ -1,3 +1,27 @@
+# JociTube
+
+JociTube is a GPL-3.0 fork of [Seal](https://github.com/JunkFood02/Seal) by JunkFood02 and contributors.
+
+- Baseline: Seal **v1.13.1** (upstream commit `a2d7e5d5819d0aa8b4f5dbb906731da283a28ed1`)
+- License: [GPL-3.0](LICENSE) (unchanged from upstream)
+- Application id: `com.safwatly.jocitube` (installs beside official Seal)
+- Design and UX specs live in the companion repo [safwatly/jocitube](https://github.com/safwatly/jocitube)
+- Why we fork, how we track upstream, and the 8-slice plan: [docs/adr/0001-fork-seal.md](docs/adr/0001-fork-seal.md)
+
+To add the upstream remote in a fresh clone:
+
+```bash
+git remote add upstream https://github.com/JunkFood02/Seal.git
+```
+
+### CI note
+
+The GitHub token used to create this repository has the `repo` scope but not the `workflow` scope, so GitHub rejected pushes that create files under `.github/workflows/`. Seal's original workflows are in [`docs/upstream-workflows/`](docs/upstream-workflows/). The intended pull-request job (arm64 debug APK, artifact name `jocitube-arm64-debug`) is in [`docs/ci/build-arm64-debug.yml`](docs/ci/build-arm64-debug.yml). Copy that file to `.github/workflows/build-arm64-debug.yml` after refreshing `gh` with the `workflow` scope (`gh auth refresh -h github.com -s workflow`). Until then, CI will not run on pull requests.
+
+The original Seal README follows.
+
+---
+
 <div align="center">
 
 <img width="" src="fastlane/metadata/android/en-US/images/icon.png"  width=160 height=160  align="center">
