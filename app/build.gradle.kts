@@ -84,7 +84,7 @@ android {
 
 
     defaultConfig {
-        applicationId = "com.junkfood.seal"
+        applicationId = "com.safwatly.jocitube"
         minSdk = 21
         targetSdk = 34
         versionCode = 11310
@@ -157,7 +157,7 @@ android {
             }
             applicationIdSuffix = ".debug"
             versionNameSuffix = "-debug"
-            resValue("string", "app_name", "Seal Debug")
+            resValue("string", "app_name", "JociTube Debug")
         }
     }
 
@@ -172,7 +172,7 @@ android {
     applicationVariants.all {
         outputs.all {
             (this as com.android.build.gradle.internal.api.BaseVariantOutputImpl).outputFileName =
-                "Seal-${defaultConfig.versionName}-${name}.apk"
+                "JociTube-${defaultConfig.versionName}-${name}.apk"
         }
     }
 
