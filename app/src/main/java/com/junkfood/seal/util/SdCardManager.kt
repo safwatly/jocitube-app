@@ -74,8 +74,12 @@ object SdCardManager {
             if (Build.VERSION.SDK_INT >= 30) {
                 vol.directory?.let { return it }
             }
-            @Suppress("DEPRECATION")
-            vol.getPath()?.let { return File(it) }
+            // StorageVolume.getPath() is not in the public SDK at compileSdk 34.
+            // Call it reflectively so API 24-29 can still report card space.
+            val path = runCatching {
+                vol.javaClass.getMethod("getPath").invoke(vol) as? String
+            }.getOrNull()
+            path?.let { return File(it) }
         }
         return null
     }
