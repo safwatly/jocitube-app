@@ -448,6 +448,26 @@
     <string name="jocitube_prefix_three">001-</string>
     <string name="jocitube_prefix_preview">Export name: %1$s</string>
     <string name="jocitube_playlist_remove_track">Remove from playlist</string>
+    <string name="jocitube_sd_card">SD card</string>
+    <string name="jocitube_sd_card_desc">Copy a playlist to a card, in play order, with a player check first.</string>
+    <string name="jocitube_sd_unverified">The JOC radio\'s FAT32 and card-size limits have not been verified. This screen does not treat them as hard limits.</string>
+    <string name="jocitube_sd_pick">Card folder</string>
+    <string name="jocitube_sd_choose">Choose SD card folder</string>
+    <string name="jocitube_sd_change">Change folder</string>
+    <string name="jocitube_sd_space">%1$s free of %2$s</string>
+    <string name="jocitube_sd_space_unknown">Free space could not be read for this folder.</string>
+    <string name="jocitube_sd_space_unknown_copy">Needs %1$s. Free space could not be read, so the fit check is skipped.</string>
+    <string name="jocitube_sd_choose_playlist">Playlist to copy</string>
+    <string name="jocitube_sd_flags_title">Player check before copy</string>
+    <string name="jocitube_sd_flags_none">No issues found in the names or in the metadata that could be read.</string>
+    <string name="jocitube_sd_latin_suggestion">Suggested Latin name: %1$s</string>
+    <string name="jocitube_sd_will_fit">Needs %1$s. There is enough free space.</string>
+    <string name="jocitube_sd_will_not_fit">Needs %1$s. There is not enough free space. Nothing will be copied.</string>
+    <string name="jocitube_sd_copy">Copy to SD card</string>
+    <string name="jocitube_sd_copy_progress">Copying %1$d of %2$d: %3$s</string>
+    <string name="jocitube_sd_copy_done">Copied %1$d file(s) to %2$s. Existing names were left as they were.</string>
+    <string name="jocitube_sd_copy_skipped">Skipped %1$d existing file(s). Nothing on the card was deleted.</string>
+    <string name="jocitube_sd_copy_failed">%1$d file(s) could not be copied.</string>
     <string name="interface_and_interaction"><![CDATA[Interface & interaction]]></string>
 
 
