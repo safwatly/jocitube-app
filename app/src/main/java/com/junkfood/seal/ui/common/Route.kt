@@ -30,9 +30,12 @@ object Route {
     const val SUBTITLE_PREFERENCES = "subtitle_preferences"
     const val AUTO_UPDATE = "auto_update"
     const val DONATE = "donate"
+    const val JOCITUBE_PLAYLISTS = "jocitube_playlists"
+    const val JOCITUBE_PLAYLIST_DETAIL = "jocitube_playlist_detail"
 
     const val TASK_HASHCODE = "task_hashcode"
     const val TEMPLATE_ID = "template_id"
+    const val JOCITUBE_PLAYLIST_ID = "jocitube_playlist_id"
 }
 
 infix fun String.arg(arg: String) = "$this/{$arg}"

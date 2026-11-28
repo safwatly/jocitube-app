@@ -7,10 +7,19 @@ import com.junkfood.seal.database.objects.CommandTemplate
 import com.junkfood.seal.database.objects.CookieProfile
 import com.junkfood.seal.database.objects.DownloadedVideoInfo
 import com.junkfood.seal.database.objects.OptionShortcut
+import com.junkfood.seal.database.objects.Playlist
+import com.junkfood.seal.database.objects.PlaylistItem
 
 @Database(
-    entities = [DownloadedVideoInfo::class, CommandTemplate::class, CookieProfile::class, OptionShortcut::class],
-    version = 5,
+    entities = [
+        DownloadedVideoInfo::class,
+        CommandTemplate::class,
+        CookieProfile::class,
+        OptionShortcut::class,
+        Playlist::class,
+        PlaylistItem::class,
+    ],
+    version = 6,
     autoMigrations = [
         AutoMigration(from = 1, to = 2),
         AutoMigration(from = 2, to = 3),
@@ -20,4 +29,5 @@ import com.junkfood.seal.database.objects.OptionShortcut
 )
 abstract class AppDatabase : RoomDatabase() {
     abstract fun videoInfoDao(): VideoInfoDao
+    abstract fun playlistDao(): PlaylistDao
 }

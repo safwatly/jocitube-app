@@ -22,6 +22,7 @@ import androidx.compose.material.icons.rounded.EnergySavingsLeaf
 import androidx.compose.material.icons.rounded.Folder
 import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.Palette
+import androidx.compose.material.icons.rounded.QueueMusic
 import androidx.compose.material.icons.rounded.SettingsApplications
 import androidx.compose.material.icons.rounded.SignalCellular4Bar
 import androidx.compose.material.icons.rounded.SignalWifi4Bar
@@ -197,6 +198,15 @@ fun SettingsPage(
                     icon = Icons.Rounded.Terminal
                 ) {
                     onNavigateTo(Route.TEMPLATE)
+                }
+            }
+            item {
+                SettingItem(
+                    title = stringResource(id = R.string.jocitube_playlists),
+                    description = stringResource(id = R.string.jocitube_playlists_desc),
+                    icon = Icons.Rounded.QueueMusic
+                ) {
+                    onNavigateTo(Route.JOCITUBE_PLAYLISTS)
                 }
             }
             item {

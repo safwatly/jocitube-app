@@ -48,6 +48,8 @@ import com.junkfood.seal.ui.page.download.DownloadPage
 import com.junkfood.seal.ui.page.download.DownloadViewModel
 import com.junkfood.seal.ui.page.download.FormatPage
 import com.junkfood.seal.ui.page.download.PlaylistSelectionPage
+import com.junkfood.seal.ui.page.playlist.PlaylistDetailPage
+import com.junkfood.seal.ui.page.playlist.PlaylistsPage
 import com.junkfood.seal.ui.page.settings.SettingsPage
 import com.junkfood.seal.ui.page.settings.about.AboutPage
 import com.junkfood.seal.ui.page.settings.about.CreditsPage
@@ -368,6 +370,21 @@ fun NavGraphBuilder.settingsGraph(
                 onNavigateBack()
                 CookieManager.getInstance().flush()
             }
+        }
+        animatedComposable(Route.JOCITUBE_PLAYLISTS) {
+            PlaylistsPage(
+                onNavigateBack = onNavigateBack,
+                onOpenPlaylist = { onNavigateTo(Route.JOCITUBE_PLAYLIST_DETAIL id it) },
+            )
+        }
+        animatedComposable(
+            Route.JOCITUBE_PLAYLIST_DETAIL arg Route.JOCITUBE_PLAYLIST_ID,
+            arguments = listOf(navArgument(Route.JOCITUBE_PLAYLIST_ID) { type = NavType.IntType })
+        ) {
+            PlaylistDetailPage(
+                playlistId = it.arguments?.getInt(Route.JOCITUBE_PLAYLIST_ID) ?: -1,
+                onNavigateBack = onNavigateBack,
+            )
         }
     }
 }
