@@ -9,15 +9,15 @@ import androidx.compose.ui.graphics.Color
  * The four JociTube looks. Tokens come from Bety's themes-4-looks.json
  * (Ember hexes from joc-theme.md). Ember is the default.
  */
-enum class JociTubeLook(
-    val id: String,
-    val displayName: String,
-    val isDark: Boolean,
-) {
-    Ember(id = "ember", displayName = "JOC Ember", isDark = true),
-    Cream(id = "cream", displayName = "Retro Dial", isDark = false),
-    Neon(id = "neon", displayName = "Neon Ember", isDark = true),
-    Chrome(id = "chrome", displayName = "Chrome Minimal", isDark = true);
+enum class JociTubeLook(private val lookId: JociTubeLookId) {
+    Ember(JociTubeLookId.Ember),
+    Cream(JociTubeLookId.Cream),
+    Neon(JociTubeLookId.Neon),
+    Chrome(JociTubeLookId.Chrome);
+
+    val id: String get() = lookId.id
+    val displayName: String get() = lookId.displayName
+    val isDark: Boolean get() = lookId.isDark
 
     fun toColorScheme(): ColorScheme {
         val tokens = tokens()
@@ -136,22 +136,18 @@ enum class JociTubeLook(
     }
 
     companion object {
-        val DEFAULT: JociTubeLook = Ember
+        val DEFAULT: JociTubeLook = from(JociTubeLookId.DEFAULT)
 
         /**
          * Maps a stored look id (and Bety's documented aliases) to a look.
-         * Unknown or blank values fall back to [DEFAULT] (Ember).
+         * Delegates to [JociTubeLookId.fromPersistedId]. Unknown or blank
+         * values fall back to [DEFAULT] (Ember).
          */
-        fun fromPersistedId(raw: String?): JociTubeLook {
-            val id = raw?.trim()?.lowercase().orEmpty()
-            if (id.isEmpty()) return DEFAULT
-            entries.firstOrNull { it.id == id }?.let { return it }
-            return when (id) {
-                "joc", "theme-joc" -> Ember
-                "default" -> Cream
-                else -> DEFAULT
-            }
-        }
+        fun fromPersistedId(raw: String?): JociTubeLook =
+            from(JociTubeLookId.fromPersistedId(raw))
+
+        fun from(id: JociTubeLookId): JociTubeLook =
+            entries.first { it.lookId == id }
     }
 }
 

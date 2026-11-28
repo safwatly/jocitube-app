@@ -65,3 +65,15 @@ None. No product code or test was changed.
 ## Next suggested step
 
 Extract the look-id mapping (`fromPersistedId` and aliases) from `JociTubeLook` into a small Android-free Kotlin file so those five tests can run on the same JVM harness, still before any app build.
+
+## Addendum — look-id mapping on the JVM harness
+
+Same day, later run on `feat/sd-manager`. The look ids, aliases, and `fromPersistedId` mapping were moved to Android-free `JociTubeLookId.kt` in the same package. `JociTubeLook.kt` still holds the Compose color schemes and delegates mapping to `JociTubeLookId`. `JociTubeLookTest` now calls `JociTubeLookId`. Mapping behaviour is unchanged.
+
+**34 tests run, 34 passed, 0 failed, 0 product-logic fixes.**
+
+- PlaylistPrefixingTest — 11 passed
+- LowEndPlayerCheckTest — 18 passed
+- JociTubeLookTest — 5 passed (`defaultLookIsEmber`, `fromPersistedIdMapsCanonicalIds`, `fromPersistedIdIsCaseInsensitiveAndTrims`, `fromPersistedIdMapsDocumentedAliases`, `fromPersistedIdFallsBackToEmber`)
+
+The Compose `JociTubeLook` color-scheme methods and their call sites were not compiled on this harness.
