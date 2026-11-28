@@ -429,6 +429,25 @@
     <string name="jocitube_look_chrome">Chrome Minimal</string>
     <string name="jocitube_look_chrome_desc">Calm gunmetal and a single red, the quietest of the four.</string>
     <string name="jocitube_look_selected">Selected</string>
+    <string name="jocitube_playlists">Playlists</string>
+    <string name="jocitube_playlists_desc">Create lists, add downloads, and set a numbered filename prefix.</string>
+    <string name="jocitube_playlist_create">New playlist</string>
+    <string name="jocitube_playlist_name">Playlist name</string>
+    <string name="jocitube_playlist_rename">Rename playlist</string>
+    <string name="jocitube_playlist_delete">Delete playlist</string>
+    <string name="jocitube_playlist_delete_confirm">Delete this playlist? Downloaded files on the phone are not deleted.</string>
+    <string name="jocitube_playlist_empty">No playlists yet. Tap New playlist to create one.</string>
+    <string name="jocitube_playlist_no_tracks">No tracks in this playlist yet.</string>
+    <string name="jocitube_playlist_add">Add download</string>
+    <string name="jocitube_playlist_add_title">Add a download</string>
+    <string name="jocitube_playlist_no_downloads">No downloads on this phone yet.</string>
+    <string name="jocitube_playlist_already_added">Already in this playlist</string>
+    <string name="jocitube_prefix_mode">Filename prefix</string>
+    <string name="jocitube_prefix_none">None</string>
+    <string name="jocitube_prefix_two">01-</string>
+    <string name="jocitube_prefix_three">001-</string>
+    <string name="jocitube_prefix_preview">Export name: %1$s</string>
+    <string name="jocitube_playlist_remove_track">Remove from playlist</string>
     <string name="interface_and_interaction"><![CDATA[Interface & interaction]]></string>
 
 

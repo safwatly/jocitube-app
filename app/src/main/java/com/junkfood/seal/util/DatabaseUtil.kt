@@ -4,6 +4,7 @@ import androidx.room.Room
 import com.junkfood.seal.App.Companion.applicationScope
 import com.junkfood.seal.App.Companion.context
 import com.junkfood.seal.database.AppDatabase
+import com.junkfood.seal.database.MIGRATION_5_6
 import com.junkfood.seal.database.backup.Backup
 import com.junkfood.seal.database.backup.BackupUtil.BackupType
 import com.junkfood.seal.database.backup.BackupUtil.decodeToBackup
@@ -11,6 +12,7 @@ import com.junkfood.seal.database.objects.CommandTemplate
 import com.junkfood.seal.database.objects.CookieProfile
 import com.junkfood.seal.database.objects.DownloadedVideoInfo
 import com.junkfood.seal.database.objects.OptionShortcut
+import com.junkfood.seal.database.objects.Playlist
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
@@ -19,8 +21,9 @@ object DatabaseUtil {
     private const val DATABASE_NAME = "app_database"
     private val db = Room.databaseBuilder(
         context, AppDatabase::class.java, DATABASE_NAME
-    ).build()
+    ).addMigrations(MIGRATION_5_6).build()
     private val dao = db.videoInfoDao()
+    private val playlistDao = db.playlistDao()
     fun insertInfo(vararg infoList: DownloadedVideoInfo) {
         applicationScope.launch(Dispatchers.IO) {
             infoList.forEach { dao.insertInfoDistinctByPath(it) }
@@ -128,6 +131,46 @@ object DatabaseUtil {
     suspend fun deleteTemplateById(id: Int) = dao.deleteTemplateById(id)
 
     suspend fun deleteTemplates(templates: List<CommandTemplate>) = dao.deleteTemplates(templates)
+
+    fun getPlaylistsFlow() = playlistDao.getPlaylistsFlow()
+
+    fun getPlaylistFlow(id: Int) = playlistDao.getPlaylistFlow(id)
+
+    fun getPlaylistItemsFlow(playlistId: Int) = playlistDao.getItemsFlow(playlistId)
+
+    fun getDownloadsInPlaylistFlow(playlistId: Int) = playlistDao.getDownloadsInPlaylistFlow(playlistId)
+
+    suspend fun createPlaylist(name: String, prefixMode: String): Int {
+        val id = playlistDao.insertPlaylist(
+            Playlist(
+                name = name.trim(),
+                sortOrder = playlistDao.nextPlaylistSortOrder(),
+                prefixMode = prefixMode,
+            )
+        )
+        return id.toInt()
+    }
+
+    suspend fun renamePlaylist(playlist: Playlist, name: String) {
+        playlistDao.updatePlaylist(playlist.copy(name = name.trim()))
+    }
+
+    suspend fun updatePlaylistPrefixMode(playlist: Playlist, prefixMode: String) {
+        playlistDao.updatePlaylist(playlist.copy(prefixMode = prefixMode))
+    }
+
+    suspend fun deletePlaylist(playlist: Playlist) {
+        playlistDao.deletePlaylist(playlist)
+    }
+
+    suspend fun addDownloadToPlaylist(playlistId: Int, downloadId: Int) {
+        playlistDao.addDownload(playlistId, downloadId)
+    }
+
+    suspend fun removeDownloadFromPlaylist(playlistId: Int, downloadId: Int) {
+        playlistDao.deleteItem(playlistId, downloadId)
+    }
+
 
 
     private const val TAG = "DatabaseUtil"
