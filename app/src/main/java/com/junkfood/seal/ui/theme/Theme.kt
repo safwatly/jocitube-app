@@ -16,6 +16,7 @@ import androidx.compose.ui.text.ExperimentalTextApi
 import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.ui.text.style.TextDirection
 import androidx.core.view.WindowCompat
+import com.junkfood.seal.ui.common.LocalJociTubeLook
 import com.google.accompanist.systemuicontroller.rememberSystemUiController
 import com.google.android.material.color.MaterialColors
 import com.kyant.monet.dynamicColorScheme
@@ -46,11 +47,15 @@ fun SealTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
     isHighContrastModeEnabled: Boolean = false,
     isDynamicColorEnabled: Boolean = false,
+    look: JociTubeLook = LocalJociTubeLook.current,
     content: @Composable () -> Unit
 ) {
+    // A JociTube look is always active (Ember by default). Its own light/dark
+    // mode is used and the system dark setting is ignored.
+    val effectiveDarkTheme = look.isDark
     val colorScheme =
-        dynamicColorScheme(!darkTheme).run {
-            if (isHighContrastModeEnabled && darkTheme) copy(
+        look.toColorScheme().run {
+            if (isHighContrastModeEnabled && effectiveDarkTheme) copy(
                 surface = Color.Black,
                 background = Color.Black,
             )
@@ -60,10 +65,10 @@ fun SealTheme(
     val view = LocalView.current
 
     window?.let {
-        WindowCompat.getInsetsController(it, view).isAppearanceLightStatusBars = darkTheme
+        WindowCompat.getInsetsController(it, view).isAppearanceLightStatusBars = !effectiveDarkTheme
     }
 
-    rememberSystemUiController(window).setSystemBarsColor(Color.Transparent, !darkTheme)
+    rememberSystemUiController(window).setSystemBarsColor(Color.Transparent, !effectiveDarkTheme)
 
     ProvideTextStyle(
         value = LocalTextStyle.current.copy(

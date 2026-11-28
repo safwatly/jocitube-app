@@ -418,6 +418,17 @@
     <string name="subtitle_language_desc">Language of the subtitles to download in Auto format selection, separated by commas.</string>
     <string name="remember_for_next_download">Remember for next download</string>
     <string name="look_and_feel"><![CDATA[Look & feel]]></string>
+    <string name="jocitube_looks">Looks</string>
+    <string name="jocitube_looks_desc">These looks set JociTube colors and ignore the system light or dark setting.</string>
+    <string name="jocitube_look_ember">JOC Ember</string>
+    <string name="jocitube_look_ember_desc">Dark radio body, cream type, and ember brush strokes.</string>
+    <string name="jocitube_look_cream">Retro Dial</string>
+    <string name="jocitube_look_cream_desc">Warm cream and walnut, nostalgic like a vintage portable.</string>
+    <string name="jocitube_look_neon">Neon Ember</string>
+    <string name="jocitube_look_neon_desc">Bold black, hot red and orange, with a glow only on the active tab.</string>
+    <string name="jocitube_look_chrome">Chrome Minimal</string>
+    <string name="jocitube_look_chrome_desc">Calm gunmetal and a single red, the quietest of the four.</string>
+    <string name="jocitube_look_selected">Selected</string>
     <string name="interface_and_interaction"><![CDATA[Interface & interaction]]></string>
 
 
