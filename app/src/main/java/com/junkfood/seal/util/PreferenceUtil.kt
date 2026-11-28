@@ -13,6 +13,7 @@ import com.junkfood.seal.App.Companion.isFDroidBuild
 import com.junkfood.seal.R
 import com.junkfood.seal.database.objects.CommandTemplate
 import com.junkfood.seal.ui.theme.DEFAULT_SEED_COLOR
+import com.junkfood.seal.ui.theme.JociTubeLook
 import com.junkfood.seal.util.PreferenceUtil.getInt
 import com.kyant.monet.PaletteStyle
 import com.tencent.mmkv.MMKV
@@ -81,6 +82,7 @@ const val AUTO_UPDATE = "auto_update"
 const val UPDATE_CHANNEL = "update_channel"
 const val PRIVATE_MODE = "private_mode"
 private const val DYNAMIC_COLOR = "dynamic_color"
+const val JOCITUBE_LOOK = "jocitube-look"
 const val CELLULAR_DOWNLOAD = "cellular_download"
 const val RATE_LIMIT = "rate_limit"
 const val MAX_RATE = "max_rate"
@@ -183,6 +185,7 @@ private val StringPreferenceDefaults = mapOf(
     SUBTITLE_LANGUAGE to "en.*,.*-orig",
     OUTPUT_TEMPLATE to DownloadUtil.OUTPUT_TEMPLATE_ID,
     CUSTOM_OUTPUT_TEMPLATE to DownloadUtil.OUTPUT_TEMPLATE_ID,
+    JOCITUBE_LOOK to JociTubeLook.DEFAULT.id,
 )
 
 private val BooleanPreferenceDefaults = mapOf(
@@ -324,7 +327,8 @@ object PreferenceUtil {
         val darkTheme: DarkThemePreference = DarkThemePreference(),
         val isDynamicColorEnabled: Boolean = false,
         val seedColor: Int = DEFAULT_SEED_COLOR,
-        val paletteStyleIndex: Int = 0
+        val paletteStyleIndex: Int = 0,
+        val jociTubeLook: JociTubeLook = JociTubeLook.DEFAULT
     )
 
     fun getMaxDownloadRate(): String = MAX_RATE.getString()
@@ -340,7 +344,8 @@ object PreferenceUtil {
                 DYNAMIC_COLOR, DynamicColors.isDynamicColorAvailable()
             ),
             seedColor = kv.decodeInt(THEME_COLOR, DEFAULT_SEED_COLOR),
-            paletteStyleIndex = kv.decodeInt(PALETTE_STYLE, 0)
+            paletteStyleIndex = kv.decodeInt(PALETTE_STYLE, 0),
+            jociTubeLook = JociTubeLook.fromPersistedId(kv.decodeString(JOCITUBE_LOOK))
         )
     )
     val AppSettingsStateFlow = mutableAppSettingsStateFlow.asStateFlow()
@@ -379,6 +384,15 @@ object PreferenceUtil {
                 it.copy(isDynamicColorEnabled = enabled)
             }
             kv.encode(DYNAMIC_COLOR, enabled)
+        }
+    }
+
+    fun modifyJociTubeLook(look: JociTubeLook) {
+        applicationScope.launch(Dispatchers.IO) {
+            mutableAppSettingsStateFlow.update {
+                it.copy(jociTubeLook = look)
+            }
+            kv.encode(JOCITUBE_LOOK, look.id)
         }
     }
 

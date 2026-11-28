@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.sizeIn
@@ -59,17 +60,20 @@ import com.google.android.material.color.DynamicColors
 import com.junkfood.seal.R
 import com.junkfood.seal.ui.common.LocalDarkTheme
 import com.junkfood.seal.ui.common.LocalDynamicColorSwitch
+import com.junkfood.seal.ui.common.LocalJociTubeLook
 import com.junkfood.seal.ui.common.LocalPaletteStyleIndex
 import com.junkfood.seal.ui.common.LocalSeedColor
 import com.junkfood.seal.ui.common.Route
 import com.junkfood.seal.ui.component.BackButton
 import com.junkfood.seal.ui.component.LargeTopAppBar
 import com.junkfood.seal.ui.component.PreferenceItem
+import com.junkfood.seal.ui.component.PreferenceSubtitle
 import com.junkfood.seal.ui.component.PreferenceSwitch
 import com.junkfood.seal.ui.component.PreferenceSwitchWithDivider
 import com.junkfood.seal.ui.component.VideoCard
 import com.junkfood.seal.util.DarkThemePreference.Companion.OFF
 import com.junkfood.seal.util.DarkThemePreference.Companion.ON
+import com.junkfood.seal.ui.theme.JociTubeLook
 import com.junkfood.seal.util.PreferenceUtil
 import com.junkfood.seal.util.STYLE_MONOCHROME
 import com.junkfood.seal.util.STYLE_TONAL_SPOT
@@ -140,6 +144,38 @@ fun AppearancePreferences(
 
                 VideoCard(
                     modifier = Modifier.padding(18.dp), thumbnailUrl = image
+                )
+                PreferenceSubtitle(text = stringResource(R.string.jocitube_looks))
+                Text(
+                    text = stringResource(R.string.jocitube_looks_desc),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp)
+                )
+                val selectedLook = LocalJociTubeLook.current
+                JociTubeLookRow(
+                    title = stringResource(R.string.jocitube_look_ember),
+                    description = stringResource(R.string.jocitube_look_ember_desc),
+                    selected = selectedLook == JociTubeLook.Ember,
+                    onClick = { PreferenceUtil.modifyJociTubeLook(JociTubeLook.Ember) }
+                )
+                JociTubeLookRow(
+                    title = stringResource(R.string.jocitube_look_cream),
+                    description = stringResource(R.string.jocitube_look_cream_desc),
+                    selected = selectedLook == JociTubeLook.Cream,
+                    onClick = { PreferenceUtil.modifyJociTubeLook(JociTubeLook.Cream) }
+                )
+                JociTubeLookRow(
+                    title = stringResource(R.string.jocitube_look_neon),
+                    description = stringResource(R.string.jocitube_look_neon_desc),
+                    selected = selectedLook == JociTubeLook.Neon,
+                    onClick = { PreferenceUtil.modifyJociTubeLook(JociTubeLook.Neon) }
+                )
+                JociTubeLookRow(
+                    title = stringResource(R.string.jocitube_look_chrome),
+                    description = stringResource(R.string.jocitube_look_chrome_desc),
+                    selected = selectedLook == JociTubeLook.Chrome,
+                    onClick = { PreferenceUtil.modifyJociTubeLook(JociTubeLook.Chrome) }
                 )
                 val pageCount = ColorList.size + 1
 
@@ -311,6 +347,44 @@ fun RowScope.ColorButtonImpl(
                     }
 
                 }
+            }
+        }
+    }
+}
+
+@Composable
+private fun JociTubeLookRow(
+    title: String,
+    description: String,
+    selected: Boolean,
+    onClick: () -> Unit,
+) {
+    Surface(onClick = onClick, modifier = Modifier.fillMaxWidth()) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .heightIn(min = 48.dp)
+                .padding(horizontal = 16.dp, vertical = 8.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = title,
+                    style = MaterialTheme.typography.titleMedium,
+                    color = MaterialTheme.colorScheme.onSurface
+                )
+                Text(
+                    text = description,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+            if (selected) {
+                Icon(
+                    imageVector = Icons.Outlined.Check,
+                    contentDescription = stringResource(R.string.jocitube_look_selected),
+                    tint = MaterialTheme.colorScheme.primary
+                )
             }
         }
     }
