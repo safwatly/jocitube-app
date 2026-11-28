@@ -50,6 +50,7 @@ import com.junkfood.seal.ui.page.download.FormatPage
 import com.junkfood.seal.ui.page.download.PlaylistSelectionPage
 import com.junkfood.seal.ui.page.playlist.PlaylistDetailPage
 import com.junkfood.seal.ui.page.playlist.PlaylistsPage
+import com.junkfood.seal.ui.page.sdcard.SdCardPage
 import com.junkfood.seal.ui.page.settings.SettingsPage
 import com.junkfood.seal.ui.page.settings.about.AboutPage
 import com.junkfood.seal.ui.page.settings.about.CreditsPage
@@ -383,6 +384,19 @@ fun NavGraphBuilder.settingsGraph(
         ) {
             PlaylistDetailPage(
                 playlistId = it.arguments?.getInt(Route.JOCITUBE_PLAYLIST_ID) ?: -1,
+                onNavigateBack = onNavigateBack,
+                onCopyToSdCard = { id -> onNavigateTo(Route.JOCITUBE_SD_CARD_COPY id id) },
+            )
+        }
+        animatedComposable(Route.JOCITUBE_SD_CARD) {
+            SdCardPage(onNavigateBack = onNavigateBack)
+        }
+        animatedComposable(
+            Route.JOCITUBE_SD_CARD_COPY arg Route.JOCITUBE_PLAYLIST_ID,
+            arguments = listOf(navArgument(Route.JOCITUBE_PLAYLIST_ID) { type = NavType.IntType })
+        ) {
+            SdCardPage(
+                playlistId = it.arguments?.getInt(Route.JOCITUBE_PLAYLIST_ID),
                 onNavigateBack = onNavigateBack,
             )
         }

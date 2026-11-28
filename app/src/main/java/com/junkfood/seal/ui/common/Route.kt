@@ -32,6 +32,8 @@ object Route {
     const val DONATE = "donate"
     const val JOCITUBE_PLAYLISTS = "jocitube_playlists"
     const val JOCITUBE_PLAYLIST_DETAIL = "jocitube_playlist_detail"
+    const val JOCITUBE_SD_CARD = "jocitube_sd_card"
+    const val JOCITUBE_SD_CARD_COPY = "jocitube_sd_card_copy"
 
     const val TASK_HASHCODE = "task_hashcode"
     const val TEMPLATE_ID = "template_id"

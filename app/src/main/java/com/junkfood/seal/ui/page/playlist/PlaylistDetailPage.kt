@@ -21,6 +21,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -49,6 +50,7 @@ import kotlinx.coroutines.launch
 fun PlaylistDetailPage(
     playlistId: Int,
     onNavigateBack: () -> Unit,
+    onCopyToSdCard: (Int) -> Unit = {},
 ) {
     val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
     val playlist by DatabaseUtil.getPlaylistFlow(playlistId)
@@ -90,6 +92,7 @@ fun PlaylistDetailPage(
                 .fillMaxSize(),
         ) {
             item {
+                Column {
                 Text(
                     text = stringResource(R.string.jocitube_prefix_mode),
                     style = MaterialTheme.typography.titleSmall,
@@ -116,6 +119,13 @@ fun PlaylistDetailPage(
                             modifier = Modifier.padding(end = 8.dp),
                         )
                     }
+                }
+                TextButton(
+                    onClick = { onCopyToSdCard(playlistId) },
+                    modifier = Modifier.padding(horizontal = 8.dp),
+                ) {
+                    Text(stringResource(R.string.jocitube_sd_copy))
+                }
                 }
             }
             if (tracks.isEmpty()) {

@@ -23,6 +23,7 @@ import androidx.compose.material.icons.rounded.Folder
 import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.Palette
 import androidx.compose.material.icons.rounded.QueueMusic
+import androidx.compose.material.icons.rounded.SdCard
 import androidx.compose.material.icons.rounded.SettingsApplications
 import androidx.compose.material.icons.rounded.SignalCellular4Bar
 import androidx.compose.material.icons.rounded.SignalWifi4Bar
@@ -207,6 +208,15 @@ fun SettingsPage(
                     icon = Icons.Rounded.QueueMusic
                 ) {
                     onNavigateTo(Route.JOCITUBE_PLAYLISTS)
+                }
+            }
+            item {
+                SettingItem(
+                    title = stringResource(id = R.string.jocitube_sd_card),
+                    description = stringResource(id = R.string.jocitube_sd_card_desc),
+                    icon = Icons.Rounded.SdCard
+                ) {
+                    onNavigateTo(Route.JOCITUBE_SD_CARD)
                 }
             }
             item {
