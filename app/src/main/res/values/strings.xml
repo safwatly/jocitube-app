@@ -450,7 +450,7 @@
     <string name="jocitube_playlist_remove_track">Remove from playlist</string>
     <string name="jocitube_sd_card">SD card</string>
     <string name="jocitube_sd_card_desc">Copy a playlist to a card, in play order, with a player check first.</string>
-    <string name="jocitube_sd_unverified">The JOC radio's FAT32 and card-size limits have not been verified. This screen does not treat them as hard limits.</string>
+    <string name="jocitube_sd_unverified">The JOC radio\'s FAT32 and card-size limits have not been verified. This screen does not treat them as hard limits.</string>
     <string name="jocitube_sd_pick">Card folder</string>
     <string name="jocitube_sd_choose">Choose SD card folder</string>
     <string name="jocitube_sd_change">Change folder</string>
